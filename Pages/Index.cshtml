@@ -1,0 +1,31 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+<script type="module">
+    const
+        btn = document.querySelector('[data-ebay]'),
+        openDialog = async () => {
+            const requestOptions = {
+                method: "GET",
+                redirect: "follow"
+            };
+
+            try {
+                const response = await fetch("/GetUserCode");
+                const result = await response.text();
+                location.assign(result);
+            } catch (error) {
+                console.error(error);
+            };
+        };
+
+
+    btn.addEventListener('click', openDialog);
+</script>
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <button data-ebay>Log In to eBay</button>
+</div>
